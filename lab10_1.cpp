@@ -1,7 +1,7 @@
 #include<iostream>
 #include<iomanip> //For using setw(), setprecision(), ...
 using namespace std;
-int loan,rate,amount;
+double loan,rate,amount;
 
 int main(){	
 	cout << "Enter initial loan: ";
@@ -24,13 +24,30 @@ int main(){
 	//use 'fixed' and 'setprecision' to fix the number of decimal digits for displaying
 	//you can change input argument of 'setprecision()' to see the effect
 	cout << fixed << setprecision(2); 
-	cout << setw(13) << left << 1; 
-	cout << setw(13) << left << 1000.0;
-	cout << setw(13) << left << 50.0;
-	cout << setw(13) << left << 1050.0;
-	cout << setw(13) << left << 100.0;
-	cout << setw(13) << left << 950.0;
-	cout << "\n";	
+	int year = 1;
+    double prevBalance = loan;
+
+    while (prevBalance > 0) {
+        double interest = prevBalance * (rate / 100.0);
+        double total = prevBalance + interest;
+        double payment = (total < amount) ? total : amount;
+        double newBalance = total - payment;
+
+        cout << setw(13) << left << year;
+        cout << setw(13) << left << prevBalance;
+        cout << setw(13) << left << interest;
+        cout << setw(13) << left << total;
+        cout << setw(13) << left << payment;
+        cout << setw(13) << left << newBalance;
+        cout << "\n";
+
+        if (newBalance >= prevBalance) {
+            break;
+        }
+
+        prevBalance = newBalance;
+        year++;
+    }
 	
 	return 0;
 }
